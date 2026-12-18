@@ -1,0 +1,7 @@
+# Adicione ao control/config.txt
+# Autoloot automatico independente do eventMacro.
+autoLootKeeper 1
+autoLootKeeper_command @autoloot 100
+autoLootKeeper_interval 120
+autoLootKeeper_startDelay 2
+autoLootKeeper_startRetry 10

@@ -1,0 +1,25 @@
+INSTALACAO
+1. Copie autoLootKeeper.pl para a pasta plugins/ do OpenKore.
+2. Adicione as linhas de autoLootKeeper_config.txt ao control/config.txt.
+3. Apague ou comente o automacro AtivarAutolootAoEntrar do
+   control/eventMacros.txt para nao enviar @autoloot em duplicidade.
+4. Reinicie o OpenKore.
+
+FUNCIONAMENTO
+- Ao entrar ou reconectar: envia apos 2 segundos.
+- Depois de mais 10 segundos: reenvia como reforco.
+- A cada 120 segundos: renova o comando.
+- Enquanto o OpenKore estiver conversando com NPC, espera a conversa terminar.
+- Nao modifica AI, rotas, combate, autostorage ou autosell.
+- O log confirma a tentativa de envio, nao a ativacao pelo servidor.
+
+CONFIGURACAO
+  autoLootKeeper 1
+  autoLootKeeper_command @autoloot 100
+  autoLootKeeper_interval 120
+  autoLootKeeper_startDelay 2
+  autoLootKeeper_startRetry 10
+
+Observacao: o intervalo minimo aceito no plugin e de 30 segundos.
+Se o servidor tiver cooldown ou bloquear mensagens de chat, o envio
+nao garante que o comando sera aceito.

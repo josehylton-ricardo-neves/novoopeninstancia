@@ -1,0 +1,20 @@
+package InstanceBot::SaraCapture;
+use strict; use warnings; use Time::HiRes qw(time);
+use Globals qw($char $portalsList $monstersList);
+our @AREAS=([0,4],[5,104],[105,165],[166,290],[291,375],[376,407]);
+our @PORTALS=([240,145],[208,250],[226,190],[166,67],[155,180]);
+our @EXPECTED=(0,58,16,45,43,9);
+our %ANCHOR=map {$_=>1} qw(8 9 16 44 45 46 47 61 62 63 64 75 76 90 91 92 94 106 112 113 127 133 140 143 145 151 156 167 182 183 184 196 197 198 199 200 225 237 238 239 240 241 242 293 305 306 307 309 310 324 325 326 349 350 351 352 368 369 386 391);
+sub area {my ($idx)=@_; for my $a (reverse 0..$#AREAS){return $a if $idx >= $AREAS[$a][0];}return 0;}
+sub portal_visible {my ($a)=@_;return 0 unless $PORTALS[$a] && $portalsList;for my $n (@{(eval{$portalsList->getItems()}||[])}){next unless $n && !$n->{disappeared} && !$n->{dead};my $p=$n->{pos_to}||$n->{pos};return 1 if InstanceBot::ExtraInstances::_near($p,$PORTALS[$a],1);}return 0;}
+sub mark_dialog {my ($s,$bit)=@_;my $old=$s->{sara_dialogs}||0;$s->{sara_dialogs}=$old|$bit;InstanceBot::InstanceManager::save_state() if $old!=$s->{sara_dialogs};}
+sub dialog_bit {my ($name)=@_;return $name eq 'A Girl#01'?1:$name eq 'Sara Irene#01'?2:$name eq 'Sara Irene#02'?4:0;}
+sub migrate {my ($s)=@_;return if ($s->{sara_route_schema}||0)==66;my $old=$s->{capture_index}||0;my @oldwarps=(0,6,132,207,355,438);my $a=0;for my $i (0..$#oldwarps){$a=$i if $old>$oldwarps[$i];}mark_dialog($s,1) if $old>=2;mark_dialog($s,2) if $old>=9; # final dialog requires positive evidence
+$s->{sara_route_schema}=66;$s->{capture_index}=$AREAS[$a][0]+($old?1:0);$s->{sara_area}=$a;InstanceBot::InstanceManager::save_state();}
+sub sync {my ($s,$p,$r)=@_;migrate($s);for my $a (0..$#AREAS){my $i=$AREAS[$a][0];my $q=$r->[$i];next unless InstanceBot::ExtraInstances::_near($p,[$q->[1],$q->[2]],2);mark_dialog($s,1) if $a>=1;mark_dialog($s,2) if $a>=2;$s->{sara_area}=$a;$s->{capture_index}=$i+1;InstanceBot::InstanceManager::save_state();return 1;}
+# Same-area reconnect: restart that area's route without repeating confirmed dialogues.
+my $a=defined $s->{sara_area} && $s->{sara_area} =~ /^\d+$/ && $s->{sara_area}<= $#AREAS ? $s->{sara_area}:area($s->{capture_index}||0);my ($lo,$hi)=@{$AREAS[$a]};my ($best,$d);for my $i ($lo+1..$hi){my $q=$r->[$i];next unless $q->[0] eq 'move';my $z=abs($p->{x}-$q->[1])+abs($p->{y}-$q->[2]);if(!defined $d||$z<$d){($best,$d)=($i,$z);}}if(defined $d && $d<=18){$s->{sara_area}=$a;$s->{capture_index}=$lo+1;InstanceBot::InstanceManager::save_state();return 1;}return 0;}
+sub message {my ($msg,$s)=@_;return unless $s->{active} && InstanceBot::InstanceManager::current_map() eq '1@sara';my $a=$s->{sara_area}||0;if($msg=~/Sarah corre perigo|velhos se afastam/i){mark_dialog($s,1);}if($msg=~/guardas devem ser derrotados|Sarah sai correndo|grupos de guardas/i){mark_dialog($s,2);}if($msg=~/Anci.o Irene desembainha|Irene foi derrotado|\.\.\.est.{1,2} bem\./i && $a==5){mark_dialog($s,4);}my $u=$msg=~/dire..o de 2 horas/i?1:$msg=~/dire..o de 5 horas/i?2:$msg=~/continua fugindo.*12 horas/i?4:$msg=~/dire..o de 12 horas/i?3:0;if($u && $u==$a){$s->{sara_unlocked}=($s->{sara_unlocked}||0)|(1<<$u);InstanceBot::InstanceManager::save_state();}}
+sub death {my ($s,$id,$kind,$m)=@_;return unless $s->{active} && defined $id && length($id)==4 && $kind==1;return unless InstanceBot::InstanceManager::current_map() eq '1@sara';$m||=eval{$monstersList->getByID($id)};return unless $m;my $n=$m->{name}||'';return unless $n=~/Soldado de Payon|C.o de Guarda|Anci.o Irene/i;my $a=$s->{sara_area}||0;return unless $a;my $hex=unpack('H*',$id);my @records=grep {length} split /;/,($s->{sara_deaths}||'');return if grep { /:\Q$hex\E$/ } @records;push @records,"$a:$hex";$s->{sara_deaths}=join(';',@records);InstanceBot::InstanceManager::save_state();my $num=scalar grep {/^$a:/} @records;InstanceBot::InstanceLogger::log_info("[sara] area=$a mortes observadas=$num/$EXPECTED[$a]");}
+sub death_count {my ($s)=@_;my $a=$s->{sara_area}||0;return scalar grep {/^$a:/} split /;/,($s->{sara_deaths}||'');}
+1;

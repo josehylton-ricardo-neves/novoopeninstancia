@@ -1,0 +1,1 @@
+package Globals; use Exporter 'import'; our @EXPORT_OK=qw($char $field $taskManager $npcsList $monstersList $portalsList $messageSender $net %items %talk %config %ai_v);our ($char,$field,$taskManager,$npcsList,$monstersList,$portalsList,$messageSender,$net,%items,%talk,%config,%ai_v);1;

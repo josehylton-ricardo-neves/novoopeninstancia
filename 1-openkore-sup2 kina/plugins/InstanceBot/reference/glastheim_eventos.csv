@@ -1,0 +1,36 @@
+﻿event,elapsed_seconds,map,x,y,evidence
+first_floor_entry,0,1@gl_k,150,20,0091 arrival
+fast_cut_arrival,44.8246,1@gl_k,151,232,0091 arrival
+second_floor_unlocked,109.871,1@gl_k,,,server announcement
+second_floor_entry,135.9177,2@gl_k,150,46,0091 arrival
+west_portal,147.168,2@gl_k,145,123,"actor position; approach 146,123"
+west_arrival,147.168,2@gl_k,126,123,0091 arrival
+west_boss_announced,154.656,2@gl_k,,,server announcement
+west_boss_visible,276.05,2@gl_k,122,148,Cavaleiro Desmorto actor position
+west_boss_visible,307.14,2@gl_k,94,120,same actor
+west_boss_visible,313.09,2@gl_k,99,123,same actor
+accidental_exit,334.846,jawaii,249,127,excluded from normal route
+reentry,353.44,1@gl_k,150,20,0091 arrival
+west_boss_visible,375.2,2@gl_k,103,110,same actor after reentry
+west_boss_visible,460.97,2@gl_k,84,108,same actor
+east_unlocked,467.534,2@gl_k,,,server announcement
+west_return_portal,475.9419,2@gl_k,136,122,"actor position; approach 135,122"
+west_return_arrival,475.9419,2@gl_k,150,116,0091 arrival
+east_portal,477.9057,2@gl_k,154,101,"actor position; approach 153,102"
+east_arrival,477.9057,2@gl_k,174,101,0091 arrival
+east_boss_announced,492.055,2@gl_k,,,server announcement
+east_boss_visible,595.95,2@gl_k,211,45,Cavaleira Desmorta actor position
+east_boss_visible,727.1,2@gl_k,205,34,same actor
+final_unlocked,765.0429,2@gl_k,,,server announcement
+east_return_portal,782.036,2@gl_k,165,101,"actor position; approach 165,100"
+east_return_arrival,782.036,2@gl_k,150,111,0091 arrival
+final_portal,786.9436,2@gl_k,150,163,"actor position; approach 151,163"
+final_arrival,786.9436,2@gl_k,150,179,0091 arrival
+amdarias_transform,849.259,2@gl_k,,,server announcement
+death_return,899.2656,jawaii,249,127,excluded from normal route
+reentry,919.1852,1@gl_k,150,20,0091 arrival
+reentry_final,964.6976,2@gl_k,150,179,0091 arrival
+reward,1020.698,2@gl_k,,,15 coins announcement
+hugin_warp,1056.2925,1@gl_k,265,267,0091 arrival
+treasure_warp,1058.6966,1@gl_k,149,198,0091 arrival
+exit,1097.2237,jawaii,249,127,0091 arrival

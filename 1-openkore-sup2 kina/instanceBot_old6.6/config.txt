@@ -1,0 +1,147 @@
+# InstanceBot - configuracao independente
+# 1 = habilitado; 0 = desabilitado
+enabled=1
+
+# Inicio manual pelo comando `ib start` ou automatico ao entrar no jogo
+auto_start=0
+resume_on_load=0
+
+# Dificuldade observada na captura: hard (segunda opcao)
+# Valores: hard ou normal
+difficulty=normal
+
+# Pacote especifico observado na captura do servidor
+map_name=1@infi
+instance_display_name=Espaco Infinito
+packet_instance_name=Infinite Space
+entry_packet_id=08D7
+create_action=2
+join_action=1
+
+# NPC de dificuldade do Espaco Infinito: localizar exclusivamente por coordenadas
+# O servidor mostrou dois atores (#w0_0 e #w0) na mesma posicao; nao usar nome/ID.
+explorer_x=42
+explorer_y=8
+# Ao retomar uma instancia existente, aguarda este tempo pela Exploradora.
+# Se ela nao aparecer e nao houver monstros na sala inicial, assume que a dificuldade ja foi escolhida.
+explorer_resume_wait=4
+
+# Saida da instancia
+exit_command=@go 17
+# Apos ressuscitar, voltar a Jawaii antes de curar e reentrar.
+# Deixe o comando vazio para desativar esta etapa.
+recovery_exit_command=@go 17
+recovery_exit_map=jawaii
+recovery_exit_timeout=8
+recovery_exit_retries=3
+
+# Recuperacao e repeticao
+recovery_join_delay=5
+# Apos morrer, aguarda o personagem recuperar HP/SP antes de reentrar.
+# Os itens de @restock/useSelf_item precisam estar configurados no OpenKore.
+recovery_min_hp_percent=80
+recovery_min_sp_percent=35
+recovery_max_wait=180
+entry_timeout=60
+repeat=0
+repeat_count=0
+repeat_delay=60
+
+# Navegacao e deteccao de sala limpa
+# Retomar andares ja concluidos da mesma instancia diretamente pelo portal.
+resume_skip_cleared_floors=1
+empty_room_grace=1
+clear_radius=40
+room_match_radius=5
+# So aceita portais proximos da saida cadastrada para a sala atual.
+# Evita reutilizar portal que ficou na lista depois da troca de sala.
+portal_search_radius=70
+portal_match_radius=8
+portal_snap_radius=8
+# Distancia de aproximacao padrao usada pelo OpenKore antes do movimento final.
+portal_arrival_distance=1
+portal_wait_timeout=8
+# Falhas de passagem sem combate; mais duas tentativas de recuperacao.
+portal_click_retries=2
+portal_recovery_retries=2
+portal_route_timeout=20
+portal_retry_delay=1
+action_cooldown=4
+exit_delay=5
+
+debug=0
+
+# V5: patrulha limitada por sala
+room_patrol=1
+room_patrol_step=8
+room_patrol_half_width=24
+room_patrol_max_passes=3
+room_max_time=300
+
+# V5.1: entrada e recuperacao
+manager_join_timeout=12
+manager_join_retries=3
+# Curandeira de Jawaii: somente clicar, sem escolher opcao.
+recovery_healer=1
+recovery_healer_map=jawaii
+recovery_healer_x=250
+recovery_healer_y=139
+recovery_healer_range=3
+recovery_healer_retries=3
+recovery_healer_cooldown=5
+# Retomada manual: limite separado, mantido em 35% por seguranca.
+manual_resume_min_sp_percent=35
+
+# V5.3: limite de cada trecho da busca ativa (segundos)
+room_patrol_route_timeout=12
+
+# Recompensas dos andares MVP (10,20,30,40,50)
+mvp_chest=1
+mvp_reward_item_id=6905
+mvp_reward_timeout=90
+# Somente em andar anteriormente concluido, verifica bau ausente antes de prosseguir.
+mvp_reward_resume_skip_missing=1
+mvp_reward_resume_wait=4
+
+# V5.9: coleta ThanatosRO (captured=0362, native=sendTake, manual=sem envio pelo plugin)
+mvp_reward_pickup_mode=captured
+mvp_reward_pickup_initial_wait=0.8
+mvp_reward_pickup_interval=0.5
+mvp_reward_pickup_ack_timeout=2
+mvp_reward_pickup_retries=2
+
+# V6 experimental: selecao por ib start infinito|polvo|sara|poring
+# Polvo: buff antes do MVP (vazio desativa)
+octopus_buff_command=@buff
+
+# V6.3: entrada (1 confirma Sim automaticamente; 0 espera talk resp 0)
+auto_confirm_entry=1
+auto_confirm_entry_delay=0.5
+
+# Sara e Poring: agrupar pequenos movimentos, sem pular dialogos/portais
+route_step_delay=0.1
+route_retry_delay=1
+route_max_retries=3
+capture_route_timeout=20
+capture_group_distance=24
+capture_group_points=8
+barrier_timeout=60
+dialog_timeout=30
+route_debug=1
+
+# V6.5: estabilizar posicao e evitar retorno entre checkpoints (Sara/Poring)
+# Portais continuam exigindo chegada exata; dialogos mantem tolerancia de 1 celula.
+route_arrival_tolerance=2
+route_settle_delay=0.7
+# Protecao contra retrocesso sempre ativa na V6.5.
+route_prevent_backtracking=1
+
+# Sara V6.6 - percurso atualizado e agrupamento fiel
+sara_group_points=8
+sara_group_distance=24
+sara_route_max_deviation=1
+sara_warp_wait=5
+sara_patrol_enabled=1
+sara_patrol_max_rounds=3
+sara_dialog_timeout=120
+sara_entry_confirm_delay=1.0
